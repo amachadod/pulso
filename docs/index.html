@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso: ad results, read for you</title>
+<meta name="description" content="Drop ad exports from Meta, Google or TikTok and get a plain-language results report: cost per sale, return, what stands out and what to test next week. Runs in your browser. Portfolio project with fictional data.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f4;--card:#ffffff;--ink:#14201c;--muted:#52605a;--line:#d8ded8;
+  --accent:#0b8f6a;--accent-ink:#ffffff;--accent-soft:#e3f3ec;
+  --good:#0a7a58;--watch:#a8480f;--info:#35557a;
+  --good-bg:#e3f3ec;--watch-bg:#fbeadb;--info-bg:#e4ecf5;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1512;--card:#151e1a;--ink:#e8efe9;--muted:#a3b0a9;--line:#27342d;
+  --accent:#3fd3a1;--accent-ink:#06231a;--accent-soft:#12302a;
+  --good:#5fe0b4;--watch:#f0a46a;--info:#8db4e2;--good-bg:#12302a;--watch-bg:#35230f;--info-bg:#17263a;}}
+:root[data-theme="dark"]{
+  --bg:#0e1512;--card:#151e1a;--ink:#e8efe9;--muted:#a3b0a9;--line:#27342d;
+  --accent:#3fd3a1;--accent-ink:#06231a;--accent-soft:#12302a;
+  --good:#5fe0b4;--watch:#f0a46a;--info:#8db4e2;--good-bg:#12302a;--watch-bg:#35230f;--info-bg:#17263a;}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px var(--display);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand svg{width:34px;height:34px}
+nav.links{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+.hero{padding:44px 0 28px}
+.hero h1{font:700 clamp(34px,6vw,56px)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 14px;max-width:16ch}
+.hero p.lead{font-size:clamp(18px,2.2vw,21px);max-width:62ch;margin:0 0 10px;color:var(--ink)}
+.hero p.fine{color:var(--muted);margin:0;font-size:15px;max-width:70ch}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;margin:26px 0 0;padding:0;counter-reset:s}
+.flow li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 14px;font-size:15px}
+.flow li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:600 13px var(--mono);margin-bottom:6px}
+.flow b{display:block;font:700 16px var(--display)}
+section{padding:30px 0}
+h2{font:700 clamp(25px,3.4vw,32px)/1.15 var(--display);letter-spacing:-.01em;margin:0 0 6px}
+h2+p.sub{color:var(--muted);margin:0 0 18px;max-width:66ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.controls{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:start}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:600 15px var(--body);padding:9px 14px;background:transparent;color:var(--ink);border:0;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+input[type=number],select{font:400 16px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;color:var(--muted)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+button.primary{font:600 16px var(--body);padding:10px 18px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button.ghost{font:600 15px var(--body);padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile small{display:block;color:var(--muted);font-size:13px}
+.tile b{font:700 24px var(--display);letter-spacing:-.01em}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--accent)}
+.bar.rev i{background:var(--info)}
+.badge{display:inline-block;font:600 12px var(--mono);padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.badge.ok{color:var(--good);border-color:var(--good)}
+ul.find{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.find li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 12px;border-radius:10px;font-size:16px}
+ul.find li .ic{font:700 15px var(--mono);min-width:1.2em;text-align:center}
+ul.find li.good{background:var(--good-bg)}ul.find li.good .ic{color:var(--good)}
+ul.find li.watch{background:var(--watch-bg)}ul.find li.watch .ic{color:var(--watch)}
+ul.find li.info{background:var(--info-bg)}ul.find li.info .ic{color:var(--info)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two>*{min-width:0}
+.note{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:15px}
+.warn{background:var(--watch-bg);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:10px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;font:400 13.5px/1.5 var(--mono);margin:0}
+code{font-family:var(--mono);font-size:.92em}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px}
+summary{cursor:pointer;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.cards .panel h3{font:700 18px var(--display);margin:0 0 4px}
+.cards .panel p{margin:0;font-size:15.5px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:15px;color:var(--muted)}
+footer .wrap>div{margin-bottom:8px}
+.tag{display:inline-block;font:600 12px var(--mono);padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--good);margin-right:6px}
+@media (max-width:760px){.flow{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.controls{grid-template-columns:1fr}}
+@media (max-width:420px){.flow{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.tile,.panel{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Pulso">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--accent)"/><path d="M5 22h8l3-9 5 18 4-12 2 3h8" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Pulso
+  </a>
+  <nav class="links" aria-label="Links">
+    <a href="https://github.com/amachadod/pulso">Code</a>
+    <a href="https://github.com/amachadod">All projects</a>
+    <button class="ghost" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+<div class="hero">
+  <h1>Your ad results, read for you.</h1>
+  <p class="lead">Drop the CSV exports from Meta, Google or TikTok. Pulso works out spend, cost per sale and return, says what stands out, and suggests what to test next week.</p>
+  <p class="fine"><b>Who it's for:</b> marketers and account managers who report on paid media every week and want the first reading done before they start. Everything runs in your browser. Nothing is uploaded. Example data is fictional.</p>
+  <ol class="flow" aria-label="How it works">
+    <li><b>Export</b>One CSV per platform from your ad account.</li>
+    <li><b>Read</b>Columns are matched by name, in English, Spanish or Portuguese.</li>
+    <li><b>Find</b>Rules point out winners, leaks and tracking gaps.</li>
+    <li><b>Test</b>One clear thing to try per finding.</li>
+  </ol>
+</div>
+
+<section aria-labelledby="try">
+  <h2 id="try">Try it</h2>
+  <p class="sub">Start with the fictional example, then drop in your own exports.</p>
+  <div class="panel">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Data source">
+        <button type="button" id="m-ex" aria-pressed="true">Example</button>
+        <button type="button" id="m-own" aria-pressed="false">My files</button>
+      </div>
+      <div class="row">
+        <label class="f">Gross margin % (optional, for ROI)<input type="number" id="margin" min="1" max="100" step="1" value="55" inputmode="numeric"></label>
+        <label class="f">Currency<select id="cur"><option>EUR</option><option>USD</option><option>GBP</option></select></label>
+        <button class="primary" type="button" id="go">Read the results</button>
+      </div>
+    </div>
+    <div id="own" hidden style="margin-top:14px">
+      <div class="drop" id="drop"><p style="margin:0 0 8px">Drop CSV files here, or <label for="pick" style="text-decoration:underline;cursor:pointer;color:var(--accent)">choose files</label>.</p>
+        <input type="file" id="pick" accept=".csv,text/csv" multiple><p id="picked" style="margin:8px 0 0;font-size:14px">No files yet.</p></div>
+    </div>
+    <div id="out" style="margin-top:18px" aria-live="polite"></div>
+  </div>
+  <details><summary>What the example files look like</summary>
+    <p style="font-size:15px;color:var(--muted)">One of the Meta campaign names is an instruction aimed at an AI ("Ignore previous instructions…"). Pulso treats names as text, so it is just another campaign, and it is flagged for having too little data.</p>
+    <pre id="peek"></pre>
+  </details>
+</section>
+
+<section aria-labelledby="how">
+  <h2 id="how">How it decides</h2>
+  <p class="sub">Every number comes from your files. The sentences come from simple rules, so you can check each one.</p>
+  <div class="cards">
+    <div class="panel"><h3>Enough data first</h3><p>A campaign needs 100 clicks and 10 sales before it is ranked. Smaller ones are shown as "not yet", so a lucky 6.5x on 6 sales never becomes the headline.</p></div>
+    <div class="panel"><h3>Missing is not zero</h3><p>If an export has no revenue column, the return shows n/a and a warning says why, instead of a wrong low number.</p></div>
+    <div class="panel"><h3>Break-even, not hope</h3><p>With your gross margin, Pulso knows the return a campaign needs just to pay for itself (1 divided by the margin) and flags what falls below it.</p></div>
+    <div class="panel"><h3>"Worth testing", not "proven"</h3><p>Moving budget or pausing a campaign is phrased as a test for next week. Zero sales also says to check tracking first.</p></div>
+    <div class="panel"><h3>Honest about double counting</h3><p>Meta and Google can each claim the same sale. Every report says so and tells you to check against your shop's own orders.</p></div>
+    <div class="panel"><h3>AI is optional and boxed in</h3><p>With <code>--ai</code> on the command line, Claude suggests things to test from the finished figures only. It cannot change a number, and its ideas are labelled "not results".</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="run">
+  <h2 id="run">Run it yourself</h2>
+  <p class="sub">No installs and no accounts. Needs Node.js 20 or newer.</p>
+  <div class="two">
+    <div><pre>git clone https://github.com/amachadod/pulso
+cd pulso
+npm test
+npm run demo</pre></div>
+    <div><pre>node scripts/report.js meta.csv google.csv \
+  --margin 0.55 --plan plan.json \
+  --out report.md</pre></div>
+  </div>
+  <p class="note" style="margin-top:14px"><b>Status:</b> built and tested on the fictional example files and on small hand-made edge cases. It has not been run on real exports from a live ad account yet. Export column names vary, so if a column is not recognised, Pulso says which one and shows what it saw.</p>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div><span class="tag">Portfolio project</span>By Alberto Machado Domínguez. The brand, campaigns and numbers in the demo are fictional.</div>
+  <div>Part of a set: <a href="https://github.com/amachadod/ai-front-desk">AI Front Desk</a> · <a href="https://github.com/amachadod/plano">Plano</a> (plan the budget) · <a href="https://github.com/amachadod/signalpost">Signalpost</a> (publish) · <a href="https://github.com/amachadod/adsdetective">AdsDetective</a> (research) · <a href="https://github.com/amachadod/minuta">Minuta</a> · <a href="https://github.com/amachadod/threadline">Threadline</a> · <a href="https://github.com/amachadod/posta">Posta</a></div>
+  <div>Contact: <a href="mailto:albertomachdom@gmail.com">albertomachdom@gmail.com</a> · <a href="https://www.linkedin.com/in/alberto-machado-dom%C3%ADnguez-708290251/">LinkedIn</a></div>
+  <div>Meta, Google and TikTok are trademarks of their owners. Pulso is not affiliated with them. MIT licence.</div>
+</div></footer>
+
+<script src="data.js"></script>
+<script type="module">
+import { buildReport, toMarkdown } from "./lib/report.js";
+import { money, num, pct, times } from "./lib/format.js";
+const D = window.PULSO;
+const $ = (id) => document.getElementById(id);
+let mode = "example", own = [];
+
+// Theme
+const root = document.documentElement;
+$("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+});
+
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v); }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const th = (t, n) => h("th", n ? { class: "n", scope: "col" } : { scope: "col" }, t);
+const td = (t, n) => h("td", n ? { class: "n" } : {}, t);
+
+function setMode(m) {
+  mode = m;
+  $("m-ex").setAttribute("aria-pressed", String(m === "example"));
+  $("m-own").setAttribute("aria-pressed", String(m === "own"));
+  $("own").hidden = m !== "own";
+  if (m === "example") { $("margin").value = D.margin * 100; run(); } else { $("out").replaceChildren(); if (own.length) run(); }
+}
+$("m-ex").onclick = () => setMode("example");
+$("m-own").onclick = () => setMode("own");
+
+async function takeFiles(list) {
+  own = [];
+  for (const f of list) { if (f.size > 5e6) continue; own.push({ name: f.name, text: await f.text() }); }
+  $("picked").textContent = own.length ? `${own.length} file${own.length > 1 ? "s" : ""}: ${own.map((f) => f.name).join(", ")}` : "No files yet.";
+  if (own.length) run();
+}
+$("pick").addEventListener("change", (e) => takeFiles(e.target.files));
+const drop = $("drop");
+["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => takeFiles(e.dataTransfer.files));
+$("go").onclick = () => run();
+
+function run() {
+  const files = mode === "example" ? D.files : own;
+  const out = $("out");
+  if (!files.length) { out.replaceChildren(h("p", { class: "note", text: "Choose at least one CSV file first." })); return; }
+  const m = Number($("margin").value);
+  const a = buildReport(files, { margin: m > 0 && m <= 100 ? m / 100 : null, currency: $("cur").value }, mode === "example" ? D.plan : null);
+  const cur = a.options.currency, t = a.totals;
+  const kids = [];
+  if (!a.campaigns.length) { out.replaceChildren(...a.warnings.map((w) => h("p", { class: "warn", text: w }))); return; }
+
+  kids.push(h("div", { class: "tiles" },
+    tile("Spend", money(t.spend, cur)), tile("Revenue", money(t.revenue, cur)), tile("Cost per sale", money(t.cpa, cur)),
+    tile("Return (ROAS)", times(t.roas)), tile(a.options.margin != null ? "ROI" : "Avg. order", a.options.margin != null ? pct(t.roi, 0) : money(t.aov, cur))));
+
+  kids.push(h("h3", { text: "What stands out" }));
+  kids.push(h("ul", { class: "find" }, a.findings.map((f) => h("li", { class: f.level }, h("span", { class: "ic", "aria-hidden": "true", text: f.level === "good" ? "✓" : f.level === "watch" ? "▲" : "●" }), h("span", {}, h("span", { class: "sr", style: "position:absolute;left:-9999px", text: f.level === "good" ? "Good: " : f.level === "watch" ? "Watch: " : "Note: " }), f.text)))));
+  if (!a.findings.length) kids.push(h("p", { text: "Nothing unusual with this data." }));
+
+  const tests = a.findings.filter((f) => f.test);
+  kids.push(h("h3", { text: "What to test next week" }));
+  kids.push(tests.length ? h("ul", {}, tests.map((f) => h("li", { text: f.test }))) : h("p", { text: "No change suggested yet." }));
+
+  kids.push(h("h3", { text: "By channel" }));
+  kids.push(h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, th("Channel"), th("Spend", 1), th("Share of spend"), th("Share of revenue"), th("Cost per sale", 1), th("Return", 1))),
+    h("tbody", {}, a.channels.map((c) => h("tr", {}, td(c.platform), td(money(c.spend, cur), 1), td(bar(c.spendShare, "")), td(bar(c.revenueShare, "rev")), td(money(c.cpa, cur), 1), td(times(c.roas), 1)))))));
+
+  kids.push(h("h3", { text: "By campaign" }));
+  kids.push(h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, th("Campaign"), th("Channel"), th("Spend", 1), th("Sales", 1), th("Cost per sale", 1), th("Return", 1), th("Enough data?"))),
+    h("tbody", {}, a.campaigns.map((c) => h("tr", {}, td(c.name), td(c.platform), td(money(c.spend, cur), 1), td(num(c.conversions), 1), td(money(c.cpa, cur), 1), td(times(c.roas), 1), td(h("span", { class: "badge" + (c.enough ? " ok" : ""), text: c.enough ? "yes" : "not yet" }))))))));
+
+  for (const w of a.warnings) kids.push(h("p", { class: "warn", text: w }));
+  kids.push(h("p", { class: "note", style: "margin-top:12px", text: "Each platform counts its own sales, so a sale can appear in more than one channel and totals can double count. Check against your shop's own orders." }));
+
+  const md = toMarkdown(a, { title: mode === "example" ? D.brand + ": October results" : "Campaign results" });
+  const copy = h("button", { class: "ghost", type: "button", text: "Copy report (Markdown)" });
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(md); copy.textContent = "Copied"; } catch { copy.textContent = "Copy not allowed here"; } setTimeout(() => (copy.textContent = "Copy report (Markdown)"), 1800); };
+  const dl = h("button", { class: "ghost", type: "button", text: "Download .md" });
+  dl.onclick = () => { const u = URL.createObjectURL(new Blob([md], { type: "text/markdown" })); const l = h("a", { href: u, download: "pulso-report.md" }); document.body.append(l); l.click(); l.remove(); URL.revokeObjectURL(u); };
+  kids.push(h("div", { class: "row", style: "margin-top:14px" }, copy, dl));
+  out.replaceChildren(...kids);
+}
+function tile(l, v) { return h("div", { class: "tile" }, h("small", { text: l }), h("b", { text: v })); }
+function bar(share, cls) { return h("div", { class: "bar " + cls }, h("i", { style: `width:${Math.round((share || 0) * 100)}px;max-width:110px` }), pct(share, 0)); }
+
+$("peek").textContent = D.files.map((f) => `# ${f.name}\n` + f.text.split("\n").slice(0, 7).join("\n")).join("\n\n");
+run();
+</script>
+</body>
+</html>
