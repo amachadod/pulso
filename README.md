@@ -105,7 +105,7 @@ test/       26 tests
 
 ## Part of a set
 
-Plan the budget with [Plano](https://github.com/amachadod/plano), research competitors with [AdsDetective](https://github.com/amachadod/adsdetective), publish with [Signalpost](https://github.com/amachadod/signalpost), then read the results with Pulso. [AI Front Desk](https://github.com/amachadod/ai-front-desk) ties the set together.
+Plan the budget with [Plano](https://github.com/amachadod/plano), research competitors with [AdsDetective](https://github.com/amachadod/adsdetective), publish with [Signalpost](https://github.com/amachadod/signalpost), then read the results with Pulso. [Oficio](https://amachadod.github.io/oficio/) is the home page of the set.
 
 ## Tech
 
@@ -113,7 +113,7 @@ Plain JavaScript (ES modules), Node.js 20+, `node:test`, no dependencies. Claude
 
 ## Contact
 
-[albertomachdom@gmail.com](mailto:albertomachdom@gmail.com) · [LinkedIn](https://www.linkedin.com/in/alberto-machado-dom%C3%ADnguez-708290251/)
+[albertomachdom@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=albertomachdom@gmail.com)
 
 ## Licence
 
