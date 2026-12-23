@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-app="pulso">
 <head>
 <meta charset="utf-8">
 <script>
@@ -11,25 +11,7 @@ else addEventListener("click", (e) => { const a = e.target.closest?.("a[href]");
 <title>Pulso: ad results, read for you</title>
 <meta name="description" content="Drop ad exports from Meta, Google or TikTok and get a plain-language results report: cost per sale, return, what stands out and what to test next week. Runs in your browser. Portfolio project with fictional data.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f6f7f4;--card:#ffffff;--ink:#14201c;--muted:#52605a;--line:#d8ded8;
-  --accent:#0b8f6a;--accent-ink:#ffffff;--accent-soft:#e3f3ec;
-  --good:#0a7a58;--watch:#a8480f;--info:#35557a;
-  --good-bg:#e3f3ec;--watch-bg:#fbeadb;--info-bg:#e4ecf5;
-  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e1512;--card:#151e1a;--ink:#e8efe9;--muted:#a3b0a9;--line:#27342d;
-  --accent:#3fd3a1;--accent-ink:#06231a;--accent-soft:#12302a;
-  --good:#5fe0b4;--watch:#f0a46a;--info:#8db4e2;--good-bg:#12302a;--watch-bg:#35230f;--info-bg:#17263a;}}
-:root[data-theme="dark"]{
-  --bg:#0e1512;--card:#151e1a;--ink:#e8efe9;--muted:#a3b0a9;--line:#27342d;
-  --accent:#3fd3a1;--accent-ink:#06231a;--accent-soft:#12302a;
-  --good:#5fe0b4;--watch:#f0a46a;--info:#8db4e2;--good-bg:#12302a;--watch-bg:#35230f;--info-bg:#17263a;}
 [hidden]{display:none!important}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -102,19 +84,9 @@ footer .wrap>div{margin-bottom:8px}
 @media (max-width:420px){.flow{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.tile,.panel{transition:border-color .15s}}
 </style>
+<link rel="stylesheet" href="https://amachadod.github.io/oficio/assets/demo.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="#top" aria-label="Pulso">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--accent)"/><path d="M5 22h8l3-9 5 18 4-12 2 3h8" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Pulso
-  </a>
-  <nav class="links" aria-label="Links">
-    <a href="https://github.com/amachadod/pulso">Code</a>
-    <a href="https://github.com/amachadod">All projects</a>
-    <button class="ghost" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
-  </nav>
-</div></header>
 
 <main id="top">
 <div class="wrap">
@@ -146,7 +118,7 @@ footer .wrap>div{margin-bottom:8px}
       </div>
     </div>
     <div id="own" hidden style="margin-top:14px">
-      <div class="drop" id="drop"><p style="margin:0 0 8px">Drop CSV files here, or <label for="pick" style="text-decoration:underline;cursor:pointer;color:var(--accent)">choose files</label>.</p>
+      <div class="drop" id="drop"><p style="margin:0 0 8px">Drop CSV files here, or <label for="pick" style="text-decoration:underline;cursor:pointer;color:var(--ink)">choose files</label>.</p>
         <input type="file" id="pick" accept=".csv,text/csv" multiple><p id="picked" style="margin:8px 0 0;font-size:14px">No files yet.</p></div>
     </div>
     <div id="out" style="margin-top:18px" aria-live="polite"></div>
@@ -201,13 +173,6 @@ import { money, num, pct, times } from "./lib/format.js";
 const D = window.PULSO;
 const $ = (id) => document.getElementById(id);
 let mode = "example", own = [];
-
-// Theme
-const root = document.documentElement;
-$("theme").addEventListener("click", () => {
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
-});
 
 function h(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
