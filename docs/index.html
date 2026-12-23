@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+// This demo lives inside Oficio now: opened on its own, it sends you there. Inside Oficio, links to other pages open in a new tab.
+if (top === self) { if (location.hostname === "amachadod.github.io") location.replace("https://amachadod.github.io/oficio/#pulso"); }
+else addEventListener("click", (e) => { const a = e.target.closest?.("a[href]"); if (a && /^http/.test(a.href) && a.origin + a.pathname !== location.origin + location.pathname) { a.target = "_blank"; a.rel = "noopener"; } }, true);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pulso: ad results, read for you</title>
 <meta name="description" content="Drop ad exports from Meta, Google or TikTok and get a plain-language results report: cost per sale, return, what stands out and what to test next week. Runs in your browser. Portfolio project with fictional data.">
@@ -184,7 +189,7 @@ npm run demo</pre></div>
 
 <footer><div class="wrap">
   <div><span class="tag">Portfolio project</span>By Alberto Machado Domínguez. The brand, campaigns and numbers in the demo are fictional.</div>
-  <div>Part of a set: <a href="https://github.com/amachadod/ai-front-desk">AI Front Desk</a> · <a href="https://github.com/amachadod/plano">Plano</a> (plan the budget) · <a href="https://github.com/amachadod/signalpost">Signalpost</a> (publish) · <a href="https://github.com/amachadod/adsdetective">AdsDetective</a> (research) · <a href="https://github.com/amachadod/minuta">Minuta</a> · <a href="https://github.com/amachadod/threadline">Threadline</a> · <a href="https://github.com/amachadod/posta">Posta</a></div>
+  <div>Part of a set: <a href="https://amachadod.github.io/oficio/">Oficio</a> · <a href="https://github.com/amachadod/plano">Plano</a> (plan the budget) · <a href="https://github.com/amachadod/signalpost">Signalpost</a> (publish) · <a href="https://github.com/amachadod/adsdetective">AdsDetective</a> (research) · <a href="https://github.com/amachadod/minuta">Minuta</a> · <a href="https://github.com/amachadod/posta">Posta</a></div>
   <div>Contact: <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=albertomachdom@gmail.com" target="_blank" rel="noopener">albertomachdom@gmail.com</a></div>
   <div>Meta, Google and TikTok are trademarks of their owners. Pulso is not affiliated with them. MIT licence.</div>
 </div></footer>

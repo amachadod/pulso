@@ -6,7 +6,7 @@ Pulso takes the CSV exports from Meta, Google or TikTok ads, works out the numbe
 
 **Who it's for:** marketers and account managers who report on paid media every week and want the first reading done before they start.
 
-👉 **[Live demo](https://amachadod.github.io/pulso/)**: read a fictional month for a tea brand, or drop in your own CSVs. It runs in your browser and nothing is uploaded.
+👉 **[Live demo](https://amachadod.github.io/oficio/#pulso)**: read a fictional month for a tea brand, or drop in your own CSVs. It runs in your browser and nothing is uploaded.
 
 *Portfolio project by Alberto Machado Domínguez. The brand, campaigns and numbers in the demo are fictional ("Kettle & Co" is made up).*
 
